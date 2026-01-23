@@ -10,6 +10,7 @@ export default function Navbar() {
         <Link to="/">Home</Link>
         <Link to="/treatments">Treatments</Link>
         <Link to="/products">Products</Link>
+        <Link to="/gallery">Gallery</Link> {/* 👈 added */}
         <Link to="/about">About</Link>
         <Link to="/contact">Contact</Link>
       </div>

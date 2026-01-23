@@ -21,7 +21,14 @@ export default function Contact() {
           </p>
 
           <p>
-            📍 Sri Lanka
+          📍 <strong>Location:</strong><br />
+            <a
+              href="https://share.google/jhcQZbqwZk98o71jV"
+              target="_blank"
+              rel="noreferrer"
+            >
+            View on Google Maps
+            </a>
           </p>
 
           <p>

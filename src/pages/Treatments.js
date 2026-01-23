@@ -1,8 +1,8 @@
 import "./Treatments.css";
-import treatmentImg1 from "../assets/images/threatment2.png";
-import treatmentImg2 from "../assets/images/threatment2.png";
-import treatmentImg3 from "../assets/images/threatment2.png";
-import treatmentImg4 from "../assets/images/threatment2.png";
+import treatmentImg1 from "../assets/images/threatment3.jpeg";
+import treatmentImg2 from "../assets/images/threatment3.jpeg";
+import treatmentImg3 from "../assets/images/threatment3.jpeg";
+import treatmentImg4 from "../assets/images/threatment3.jpeg";
 
 export default function Treatments() {
   const handleSubmit = (e) => {

@@ -1,6 +1,6 @@
 import "./Home.css";
 import logo from "../assets/images/logo.png";
-import heroBg from "../assets/images/soap.jpg"; // your lotus/soap image
+import heroBg from "../assets/images/Home.jpeg";
 
 export default function Home() {
   return (
