@@ -1,6 +1,43 @@
 import "./Contact.css";
 
 export default function Contact() {
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+
+    const data = {
+      name: form[0].value,
+      email: form[1].value,
+      phone: form[2].value,
+      notes: form[3].value,
+      date: "Contact Form"
+    };
+
+    try {
+      const res = await fetch(
+        "https://x80shejby1.execute-api.ap-south-1.amazonaws.com/book-appointment",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        }
+      );
+
+      if (res.ok) {
+        alert("Thank you! Your message has been sent.");
+        form.reset();
+      } else {
+        alert("Failed to send message. Please try again.");
+      }
+    } catch (err) {
+      alert("Server error. Please try again later.");
+    }
+  };
+
   return (
     <div className="contact-page">
       <section className="contact-hero">
@@ -16,18 +53,16 @@ export default function Contact() {
         <div className="contact-info">
           <h2>Ayura Naturals</h2>
 
-          <p>
-            <strong>Ayurvedic Medical Center</strong>
-          </p>
+          <p><strong>Ayurvedic Medical Center</strong></p>
 
           <p>
-          📍 <strong>Location:</strong><br />
+            📍 <strong>Location:</strong><br />
             <a
               href="https://share.google/jhcQZbqwZk98o71jV"
               target="_blank"
               rel="noreferrer"
             >
-            View on Google Maps
+              View on Google Maps
             </a>
           </p>
 
@@ -54,7 +89,7 @@ export default function Contact() {
         <div className="contact-form">
           <h2>Send Us a Message</h2>
 
-          <form>
+          <form onSubmit={handleSubmit}>
             <input type="text" placeholder="Your Name" required />
             <input type="email" placeholder="Your Email" required />
             <input type="tel" placeholder="Your Phone Number" required />
