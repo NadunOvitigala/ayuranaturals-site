@@ -1,34 +1,38 @@
-import { Link } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
+import "./Navbar.css";
 import logo from "../assets/images/logo.png";
 
 export default function Navbar() {
   return (
-    <nav style={styles.nav}>
-      <img src={logo} alt="Ayura Naturals" height="50" />
+    <nav className="navbar">
+      {/* Logo */}
+      <Link to="/" className="navbar-logo">
+        <img src={logo} alt="Ayura Naturals" />
+        <span>Ayura Naturals</span>
+      </Link>
 
-      <div style={styles.links}>
-        <Link to="/">Home</Link>
-        <Link to="/treatments">Treatments</Link>
-        <Link to="/products">Products</Link>
-        <Link to="/gallery">Gallery</Link> {/* 👈 added */}
-        <Link to="/about">About</Link>
-        <Link to="/contact">Contact</Link>
+      {/* Navigation Links */}
+      <div className="navbar-links">
+        <NavItem to="/">Home</NavItem>
+        <NavItem to="/treatments">Treatments</NavItem>
+        <NavItem to="/products">Products</NavItem>
+        <NavItem to="/gallery">Gallery</NavItem>
+        <NavItem to="/about">About</NavItem>
+        <NavItem to="/contact">Contact</NavItem>
       </div>
     </nav>
   );
 }
 
-const styles = {
-  nav: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: "15px 40px",
-    backgroundColor: "#f5f5f5",
-  },
-  links: {
-    display: "flex",
-    gap: "20px",
-    fontWeight: "bold",
-  },
-};
+function NavItem({ to, children }) {
+  return (
+    <NavLink
+      to={to}
+      className={({ isActive }) =>
+        isActive ? "nav-link active" : "nav-link"
+      }
+    >
+      {children}
+    </NavLink>
+  );
+}
