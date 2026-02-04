@@ -1,12 +1,10 @@
 import "./About.css";
-import logo from "../assets/images/logo.png";
 
 export default function About() {
   return (
     <div className="about-page">
       {/* HERO */}
       <section className="about-hero">
-        <img src={logo} alt="Ayura Naturals Logo" />
         <h1>About Ayura Naturals</h1>
         <p>Rooted in Ayurveda. Guided by Nature. Dedicated to Healing.</p>
       </section>
@@ -46,10 +44,9 @@ export default function About() {
         <div className="about-card">
           <h2>Natural Products</h2>
           <p>
-            Our herbal products, including Keshvardhini Hair Growth Oil and
-            Face & Body Soap, are made using 100% natural ingredients and
-            traditional preparation methods to ensure purity, safety, and
-            effectiveness.
+            Our herbal products, including Keshvardhini Hair Growth Oil and Face
+            & Body Soap, are made using 100% natural ingredients and traditional
+            preparation methods to ensure purity, safety, and effectiveness.
           </p>
         </div>
       </section>

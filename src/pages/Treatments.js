@@ -5,7 +5,6 @@ import treatmentImg3 from "../assets/images/threatment3.jpeg";
 import treatmentImg4 from "../assets/images/threatment3.jpeg";
 
 export default function Treatments() {
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -28,7 +27,7 @@ export default function Treatments() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(data),
-        }
+        },
       );
 
       if (res.ok) {
@@ -41,6 +40,31 @@ export default function Treatments() {
       alert("Server error. Please try again later.");
     }
   };
+
+  const treatmentTypes = [
+    {
+      img: treatmentImg1,
+      title: "Abhyanga - Massage Therapy",
+      description: "Perfect for: Arthritis, joint pain, paralysis, sciatica",
+    },
+    {
+      img: treatmentImg2,
+      title: "Herbal Steam Therapy",
+      description:
+        "Perfect for: Joint pain, stiffness, detox, skin purification",
+    },
+    {
+      img: treatmentImg3,
+      title: "Kati Basti",
+      description: "Perfect for: Back pain, disc issues, muscle stiffness",
+    },
+    {
+      img: treatmentImg4,
+      title: "Personalized Healing Journey",
+      description:
+        "Customized Ayurvedic treatment plans based on your Prakriti and Vikriti.",
+    },
+  ];
 
   return (
     <div className="treatments-page">
@@ -55,32 +79,13 @@ export default function Treatments() {
 
       {/* TREATMENT TYPES */}
       <section className="treatment-grid">
-        <div className="treatment-card">
-          <img src={treatmentImg1} alt="Ayurvedic Treatment 1" />
-          <h3>Abhyanga - Massage Therapy</h3>
-          <p>Perfect for: Arthritis, joint pain, paralysis, sciatica</p>
-        </div>
-
-        <div className="treatment-card">
-          <img src={treatmentImg2} alt="Ayurvedic Treatment 2" />
-          <h3>Herbal Steam Therapy</h3>
-          <p>Perfect for: Joint pain, stiffness, detox, skin purification</p>
-        </div>
-
-        <div className="treatment-card">
-          <img src={treatmentImg3} alt="Ayurvedic Treatment 3" />
-          <h3>Kati Basti</h3>
-          <p>Perfect for: Back pain, disc issues, muscle stiffness</p>
-        </div>
-
-        <div className="treatment-card">
-          <img src={treatmentImg4} alt="Ayurvedic Treatment 4" />
-          <h3>Personalized Healing Journey</h3>
-          <p>
-            Customized Ayurvedic treatment plans based on your Prakriti and
-            Vikriti.
-          </p>
-        </div>
+        {treatmentTypes.map((treatment, index) => (
+          <div key={index} className="treatment-card">
+            <img src={treatment.img} alt={`Ayurvedic Treatment ${index + 1}`} />
+            <h3>{treatment.title}</h3>
+            <p>{treatment.description}</p>
+          </div>
+        ))}
       </section>
 
       {/* APPOINTMENT FORM */}
