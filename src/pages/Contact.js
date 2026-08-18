@@ -1,18 +1,22 @@
+import { useState } from "react";
 import "./Contact.css";
 
 export default function Contact() {
+  const [status, setStatus] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
+    setStatus(null);
 
     const form = e.target;
-
     const data = {
-      name: form[0].value,
-      email: form[1].value,
-      phone: form[2].value,
-      notes: form[3].value,
-      date: "Contact Form"
+      name: form.name.value,
+      email: form.email.value,
+      phone: form.phone.value,
+      notes: form.message.value,
+      date: "Contact Form",
     };
 
     try {
@@ -20,89 +24,96 @@ export default function Contact() {
         "https://x80shejby1.execute-api.ap-south-1.amazonaws.com/book-appointment",
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
         }
       );
 
       if (res.ok) {
-        alert("Thank you! Your message has been sent.");
+        setStatus("success");
         form.reset();
       } else {
-        alert("Failed to send message. Please try again.");
+        setStatus("error");
       }
-    } catch (err) {
-      alert("Server error. Please try again later.");
+    } catch {
+      setStatus("error");
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="contact-page">
-      <section className="contact-hero">
-        <h1>Contact Us</h1>
-        <p>
-          We are here to guide you on your natural healing journey.  
-          Feel free to reach out to us for treatments, products, or inquiries.
+    <section id="contact" className="section contact-section">
+      <div className="container">
+        <h2 className="section-title">Contact Us</h2>
+        <p className="section-subtitle">
+          We are here to guide you on your natural healing journey.
         </p>
-      </section>
 
-      <section className="contact-container">
-        {/* CONTACT DETAILS */}
-        <div className="contact-info">
-          <h2>Ayura Naturals</h2>
+        <div className="contact-grid">
+          <div className="contact-info card">
+            <h3>Get in Touch</h3>
+            <p className="contact-info__subtitle">Ayurvedic Medical Center</p>
 
-          <p><strong>Ayurvedic Medical Center</strong></p>
+            <div className="contact-info__item">
+              <strong>Location</strong>
+              <a
+                href="https://share.google/jhcQZbqwZk98o71jV"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View on Google Maps
+              </a>
+            </div>
 
-          <p>
-            📍 <strong>Location:</strong><br />
-            <a
-              href="https://share.google/jhcQZbqwZk98o71jV"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View on Google Maps
-            </a>
-          </p>
+            <div className="contact-info__item">
+              <strong>Phone / WhatsApp</strong>
+              <a href="https://wa.me/94712137626" target="_blank" rel="noreferrer">
+                +94 71 213 7626
+              </a>
+            </div>
 
-          <p>
-            📞 <strong>Phone / WhatsApp:</strong><br />
-            <a href="https://wa.me/94712137626" target="_blank" rel="noreferrer">
-              +94 71 213 7626
-            </a>
-          </p>
+            <div className="contact-info__item">
+              <strong>Email</strong>
+              <a href="mailto:nadunovitigala@gmail.com">
+                nadunovitigala@gmail.com
+              </a>
+            </div>
 
-          <p>
-            📧 <strong>Email:</strong><br />
-            <a href="mailto:nadunovitigala@gmail.com">
-              nadunovitigala@gmail.com
-            </a>
-          </p>
+            <p className="contact-info__note">
+              Available for consultations, treatments, and product inquiries.
+            </p>
+          </div>
 
-          <p className="contact-note">
-            Available for consultations, treatments, and product inquiries.
-          </p>
+          <div className="contact-form card">
+            <h3>Send a Message</h3>
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <input className="form-input" type="text" name="name" placeholder="Your Name" required />
+              </div>
+              <div className="form-group">
+                <input className="form-input" type="email" name="email" placeholder="Your Email" required />
+              </div>
+              <div className="form-group">
+                <input className="form-input" type="tel" name="phone" placeholder="Your Phone Number" required />
+              </div>
+              <div className="form-group">
+                <textarea className="form-textarea" name="message" placeholder="Your Message" rows="5" required />
+              </div>
+              <button className="btn btn-primary" type="submit" disabled={submitting}>
+                {submitting ? "Sending..." : "Send Message"}
+              </button>
+            </form>
+
+            {status === "success" && (
+              <p className="form-status success">Thank you! Your message has been sent.</p>
+            )}
+            {status === "error" && (
+              <p className="form-status error">Failed to send. Please try again or call us directly.</p>
+            )}
+          </div>
         </div>
-
-        {/* CONTACT FORM */}
-        <div className="contact-form">
-          <h2>Send Us a Message</h2>
-
-          <form onSubmit={handleSubmit}>
-            <input type="text" placeholder="Your Name" required />
-            <input type="email" placeholder="Your Email" required />
-            <input type="tel" placeholder="Your Phone Number" required />
-            <textarea placeholder="Your Message" rows="5" required />
-
-            <button type="submit">Send Message</button>
-          </form>
-
-          <p className="form-note">
-            * Your message will be sent to our email.
-          </p>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

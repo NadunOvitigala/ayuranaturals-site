@@ -1,38 +1,75 @@
-import { NavLink, Link } from "react-router-dom";
+import { useState } from "react";
 import "./Navbar.css";
 import logo from "../assets/images/logo.png";
+import { scrollToSection } from "../utils/scrollTo";
+import { useScrollSpy } from "../hooks/useScrollSpy";
+
+const NAV_LINKS = [
+  { id: "home", label: "Home" },
+  { id: "treatments", label: "Treatments" },
+  { id: "products", label: "Products" },
+  { id: "gallery", label: "Gallery" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+];
+
+const SECTION_IDS = NAV_LINKS.map((l) => l.id);
 
 export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const activeSection = useScrollSpy(SECTION_IDS);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const handleNav = (e, id) => {
+    e.preventDefault();
+    scrollToSection(id);
+    closeMenu();
+  };
+
   return (
     <nav className="navbar">
-      {/* Logo */}
-      <Link to="/" className="navbar-logo">
-        <img src={logo} alt="Ayura Naturals" />
-        <span>Ayura Naturals</span>
-      </Link>
+      <div className="navbar__inner container">
+        <a
+          href="#home"
+          className="navbar__logo"
+          onClick={(e) => handleNav(e, "home")}
+        >
+          <img src={logo} alt="Ayura Naturals" />
+          <span>Ayura Naturals</span>
+        </a>
 
-      {/* Navigation Links */}
-      <div className="navbar-links">
-        <NavItem to="/">Home</NavItem>
-        <NavItem to="/treatments">Treatments</NavItem>
-        <NavItem to="/products">Products</NavItem>
-        <NavItem to="/gallery">Gallery</NavItem>
-        <NavItem to="/about">About</NavItem>
-        <NavItem to="/contact">Contact</NavItem>
+        <button
+          className={`navbar__toggle ${menuOpen ? "open" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <div className={`navbar__links ${menuOpen ? "open" : ""}`}>
+          {NAV_LINKS.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={`nav-link ${activeSection === id ? "active" : ""}`}
+              onClick={(e) => handleNav(e, id)}
+            >
+              {label}
+            </a>
+          ))}
+          <a
+            href="#appointment"
+            className="btn btn-primary navbar__cta"
+            onClick={(e) => handleNav(e, "appointment")}
+          >
+            Book Now
+          </a>
+        </div>
       </div>
     </nav>
-  );
-}
-
-function NavItem({ to, children }) {
-  return (
-    <NavLink
-      to={to}
-      className={({ isActive }) =>
-        isActive ? "nav-link active" : "nav-link"
-      }
-    >
-      {children}
-    </NavLink>
   );
 }

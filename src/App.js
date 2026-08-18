@@ -1,33 +1,40 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
+import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import WhatsAppButton from "./components/WhatsAppButton";
+import { scrollToSection } from "./utils/scrollTo";
 
 import Home from "./pages/Home";
 import Treatments from "./pages/Treatments";
 import Products from "./pages/Products";
+import Gallery from "./pages/Gallery";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Gallery from "./pages/Gallery"; // 👈 add this
 
 function App() {
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      setTimeout(() => scrollToSection(hash), 300);
+    }
+  }, []);
+
   return (
-    <Router>
+    <>
       <Navbar />
 
-      <main style={{ minHeight: "80vh", padding: "20px" }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/treatments" element={<Treatments />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/gallery" element={<Gallery />} /> {/* 👈 new route */}
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+      <main className="app-main">
+        <Home />
+        <Treatments />
+        <Products />
+        <Gallery />
+        <About />
+        <Contact />
       </main>
 
       <Footer />
-    </Router>
+      <WhatsAppButton />
+    </>
   );
 }
 

@@ -1,22 +1,46 @@
+import { useState } from "react";
 import "./Treatments.css";
-import treatmentImg1 from "../assets/images/threatment3.jpeg";
-import treatmentImg2 from "../assets/images/threatment3.jpeg";
-import treatmentImg3 from "../assets/images/threatment3.jpeg";
-import treatmentImg4 from "../assets/images/threatment3.jpeg";
+import treatmentImg from "../assets/images/threatment3.jpeg";
+
+const TREATMENTS = [
+  {
+    title: "Abhyanga — Massage Therapy",
+    desc: "Perfect for arthritis, joint pain, paralysis, and sciatica.",
+    tag: "Massage",
+  },
+  {
+    title: "Herbal Steam Therapy",
+    desc: "Perfect for joint pain, stiffness, detox, and skin purification.",
+    tag: "Detox",
+  },
+  {
+    title: "Kati Basti",
+    desc: "Perfect for back pain, disc issues, and muscle stiffness.",
+    tag: "Pain Relief",
+  },
+  {
+    title: "Personalized Healing Journey",
+    desc: "Customized Ayurvedic treatment plans based on your Prakriti and Vikriti.",
+    tag: "Custom",
+  },
+];
 
 export default function Treatments() {
+  const [status, setStatus] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
+    setStatus(null);
 
     const form = e.target;
-
     const data = {
-      name: form[0].value,
-      email: form[1].value,
-      phone: form[2].value,
-      date: form[3].value,
-      notes: form[4].value,
+      name: form.name.value,
+      email: form.email.value,
+      phone: form.phone.value,
+      date: form.date.value,
+      notes: form.notes.value,
     };
 
     try {
@@ -24,78 +48,77 @@ export default function Treatments() {
         "https://x80shejby1.execute-api.ap-south-1.amazonaws.com/book-appointment",
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
         }
       );
 
       if (res.ok) {
-        alert("Appointment request submitted. We will contact you soon.");
+        setStatus("success");
         form.reset();
       } else {
-        alert("Failed to submit appointment. Please try again.");
+        setStatus("error");
       }
-    } catch (err) {
-      alert("Server error. Please try again later.");
+    } catch {
+      setStatus("error");
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="treatments-page">
-      {/* HERO */}
-      <section className="treatments-hero">
-        <h1>Ayurvedic Treatments</h1>
-        <p>
-          Authentic Ayurvedic treatments focused on holistic healing of body,
-          mind, and soul.
-        </p>
-      </section>
-
-      {/* TREATMENT TYPES */}
-      <section className="treatment-grid">
-        <div className="treatment-card">
-          <img src={treatmentImg1} alt="Ayurvedic Treatment 1" />
-          <h3>Abhyanga - Massage Therapy</h3>
-          <p>Perfect for: Arthritis, joint pain, paralysis, sciatica</p>
-        </div>
-
-        <div className="treatment-card">
-          <img src={treatmentImg2} alt="Ayurvedic Treatment 2" />
-          <h3>Herbal Steam Therapy</h3>
-          <p>Perfect for: Joint pain, stiffness, detox, skin purification</p>
-        </div>
-
-        <div className="treatment-card">
-          <img src={treatmentImg3} alt="Ayurvedic Treatment 3" />
-          <h3>Kati Basti</h3>
-          <p>Perfect for: Back pain, disc issues, muscle stiffness</p>
-        </div>
-
-        <div className="treatment-card">
-          <img src={treatmentImg4} alt="Ayurvedic Treatment 4" />
-          <h3>Personalized Healing Journey</h3>
-          <p>
-            Customized Ayurvedic treatment plans based on your Prakriti and
-            Vikriti.
+    <>
+      <section id="treatments" className="section treatments-section">
+        <div className="container">
+          <h2 className="section-title">Ayurvedic Treatments</h2>
+          <p className="section-subtitle">
+            Authentic Ayurvedic treatments focused on holistic healing of body, mind, and soul.
           </p>
+          <div className="treatment-grid">
+            {TREATMENTS.map((t) => (
+              <div className="treatment-card card" key={t.title}>
+                <div className="treatment-card__image">
+                  <img src={treatmentImg} alt={t.title} />
+                  <span className="treatment-card__tag">{t.tag}</span>
+                </div>
+                <div className="treatment-card__body">
+                  <h3>{t.title}</h3>
+                  <p>{t.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* APPOINTMENT FORM */}
-      <section className="appointment-section">
-        <h2>Book an Appointment</h2>
+      <section id="appointment" className="section appointment-section">
+        <div className="container">
+          <div className="appointment-box">
+            <h2>Book an Appointment</h2>
+            <p className="appointment-box__subtitle">
+              Fill in your details and we&apos;ll get back to you shortly.
+            </p>
 
-        <form className="appointment-form" onSubmit={handleSubmit}>
-          <input type="text" placeholder="Full Name" required />
-          <input type="email" placeholder="Email Address" required />
-          <input type="tel" placeholder="Phone Number" required />
-          <input type="date" required />
-          <textarea placeholder="Additional Notes (optional)" rows="4" />
-          <button type="submit">Submit Appointment</button>
-        </form>
+            <form className="appointment-form" onSubmit={handleSubmit}>
+              <input className="form-input" type="text" name="name" placeholder="Full Name" required />
+              <input className="form-input" type="email" name="email" placeholder="Email Address" required />
+              <input className="form-input" type="tel" name="phone" placeholder="Phone Number" required />
+              <input className="form-input" type="date" name="date" required />
+              <textarea className="form-textarea" name="notes" placeholder="Additional Notes (optional)" rows="4" />
+              <button className="btn btn-primary" type="submit" disabled={submitting}>
+                {submitting ? "Submitting..." : "Submit Appointment"}
+              </button>
+            </form>
+
+            {status === "success" && (
+              <p className="form-status success">Appointment request submitted. We will contact you soon.</p>
+            )}
+            {status === "error" && (
+              <p className="form-status error">Failed to submit. Please try again or call us directly.</p>
+            )}
+          </div>
+        </div>
       </section>
-    </div>
+    </>
   );
 }

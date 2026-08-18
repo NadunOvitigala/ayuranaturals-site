@@ -1,77 +1,87 @@
-.products-page {
-    padding: 60px 8%;
-    background-color: #fafcf8;
-  }
-  
-  .products-title {
-    text-align: center;
-    font-size: 36px;
-    color: #2f5d2f;
-    margin-bottom: 10px;
-  }
-  
-  .products-subtitle {
-    text-align: center;
-    color: #555;
-    margin-bottom: 50px;
-    font-size: 16px;
-  }
-  
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 40px;
-  }
-  
-  .product-card {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 25px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease;
-  }
-  
-  .product-card:hover {
-    transform: translateY(-6px);
-  }
-  
-  .product-card img {
-    width: 100%;
-    border-radius: 12px;
-    margin-bottom: 20px;
-  }
-  
-  .product-card h3 {
-    color: #2f5d2f;
-    margin-bottom: 10px;
-    font-size: 20px;
-  }
-  
-  .product-desc {
-    color: #444;
-    margin-bottom: 15px;
-    font-size: 14px;
-  }
-  
-  .product-card ul {
-    padding-left: 18px;
-    margin-bottom: 15px;
-  }
-  
-  .product-card ul li {
-    font-size: 14px;
-    margin-bottom: 6px;
-    color: #333;
-  }
-  
-  .whatsapp-info {
-    margin-top: 15px;
-    font-size: 14px;
-    color: #1f7a1f;
-    background: #f0fff0;
-    padding: 10px;
-    border-radius: 8px;
-    text-align: center;
-    font-weight: 500;
-  }
-  
+.products-section {
+  background: var(--color-bg);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+}
+
+.product-card {
+  overflow: hidden;
+}
+
+.product-card__image {
+  height: 280px;
+  overflow: hidden;
+  background: var(--color-accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__body {
+  padding: 28px;
+}
+
+.product-card__body h3 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.product-card__desc {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.product-card__benefits {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.product-card__benefits li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.product-card__benefits li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.product-card__whatsapp {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.product-card__whatsapp:hover {
+  background: #c3e6cb;
+}
+
+.product-card__whatsapp strong {
+  font-weight: 700;
+}
