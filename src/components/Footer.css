@@ -1,7 +1,6 @@
 .footer {
-  background:
-    linear-gradient(180deg, #10281e 0%, #0c1c16 100%);
-  color: rgba(255, 255, 255, 0.82);
+  background: linear-gradient(180deg, #13231c 0%, #0c1612 100%);
+  color: rgba(255, 255, 255, 0.78);
   padding-top: clamp(48px, 7vw, 72px);
 }
 
@@ -31,8 +30,7 @@
 .footer__brand p {
   margin: 0;
   max-width: 280px;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .footer__links,
@@ -43,12 +41,12 @@
 }
 
 .footer h4 {
-  color: #fff;
+  color: var(--color-accent);
   margin: 0 0 8px;
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -56,18 +54,17 @@
   text-decoration: none;
   color: rgba(255, 255, 255, 0.72);
   transition: color 0.2s ease;
-  font-size: 0.95rem;
 }
 
 .footer a:hover {
-  color: #fff;
+  color: var(--color-accent);
 }
 
 .footer__bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding: 18px 0;
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 @media (max-width: 768px) {

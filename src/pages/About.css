@@ -1,6 +1,5 @@
 .about-section {
-  background:
-    linear-gradient(180deg, var(--color-bg-deep), var(--color-bg));
+  background: var(--color-surface);
 }
 
 .about-layout {
@@ -12,27 +11,37 @@
 
 .about-layout__media {
   position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  min-height: 460px;
+  min-height: 480px;
+}
+
+.about-layout__media > img:first-child {
+  width: 86%;
+  height: 480px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
 }
 
-.about-layout__media > img {
-  width: 100%;
-  height: 100%;
+.about-layout__inset {
+  position: absolute;
+  right: 0;
+  bottom: 28px;
+  width: 42%;
+  height: 210px;
   object-fit: cover;
-  min-height: 460px;
+  border-radius: var(--radius-md);
+  border: 6px solid var(--color-surface);
+  box-shadow: var(--shadow-md);
 }
 
 .about-layout__badge {
   position: absolute;
-  right: 20px;
-  bottom: 20px;
-  width: 88px;
-  height: 88px;
+  left: 18px;
+  bottom: 18px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -46,21 +55,21 @@
 }
 
 .about-layout__copy h2 {
-  font-size: clamp(2.2rem, 4vw, 3rem);
-  margin: 0 0 16px;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  margin: 0 0 18px;
+  max-width: 16ch;
 }
 
 .about-lead {
   font-size: 1.12rem;
   color: var(--color-text);
   margin: 0 0 16px;
-  line-height: 1.75;
 }
 
 .about-layout__copy p {
   color: var(--color-text-muted);
   margin: 0 0 14px;
-  max-width: 480px;
+  max-width: 500px;
 }
 
 .about-layout__copy p:last-child {
@@ -72,8 +81,18 @@
     grid-template-columns: 1fr;
   }
 
-  .about-layout__media,
-  .about-layout__media > img {
-    min-height: 320px;
+  .about-layout__media {
+    min-height: 360px;
+  }
+
+  .about-layout__media > img:first-child {
+    width: 100%;
+    height: 320px;
+  }
+
+  .about-layout__inset {
+    width: 46%;
+    height: 140px;
+    bottom: 12px;
   }
 }

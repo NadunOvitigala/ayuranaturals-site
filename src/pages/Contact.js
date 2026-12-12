@@ -47,10 +47,12 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact-section">
       <div className="container">
-        <span className="section-eyebrow">Visit & Enquire</span>
+        <span className="section-eyebrow" style={{ textAlign: "center" }}>
+          Visit & Enquire
+        </span>
         <h2 className="section-title">Contact us</h2>
         <p className="section-subtitle">
-          We are here to guide you on your natural healing journey.
+          We are here to guide you on your natural healing journey in Sri Lanka.
         </p>
 
         <div className="contact-layout reveal" ref={ref}>
@@ -88,27 +90,9 @@ export default function Contact() {
 
           <form className="contact-form" onSubmit={handleSubmit}>
             <h3>Send a message</h3>
-            <input
-              className="form-input"
-              type="text"
-              name="name"
-              placeholder="Your name"
-              required
-            />
-            <input
-              className="form-input"
-              type="email"
-              name="email"
-              placeholder="Your email"
-              required
-            />
-            <input
-              className="form-input"
-              type="tel"
-              name="phone"
-              placeholder="Your phone number"
-              required
-            />
+            <input className="form-input" type="text" name="name" placeholder="Your name" required />
+            <input className="form-input" type="email" name="email" placeholder="Your email" required />
+            <input className="form-input" type="tel" name="phone" placeholder="Your phone number" required />
             <textarea
               className="form-textarea"
               name="message"
@@ -121,9 +105,7 @@ export default function Contact() {
             </button>
 
             {status === "success" && (
-              <p className="form-status success">
-                Thank you! Your message has been sent.
-              </p>
+              <p className="form-status success">Thank you! Your message has been sent.</p>
             )}
             {status === "error" && (
               <p className="form-status error">

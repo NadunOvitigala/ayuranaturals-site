@@ -1,6 +1,7 @@
 import "./Products.css";
 import hairOil from "../assets/images/hair-oil.png";
 import soap from "../assets/images/soap.jpg";
+import temple from "../assets/images/atmosphere/srilanka-temple.jpg";
 import { useReveal } from "../hooks/useReveal";
 
 const PRODUCTS = [
@@ -34,12 +35,18 @@ export default function Products() {
   const ref = useReveal();
 
   return (
-    <section id="products" className="section products-section">
+    <section
+      id="products"
+      className="section products-section"
+      style={{ "--products-accent": `url(${temple})` }}
+    >
       <div className="container">
-        <span className="section-eyebrow">Natural Care</span>
-        <h2 className="section-title">Our products</h2>
+        <span className="section-eyebrow" style={{ textAlign: "center" }}>
+          Natural Care
+        </span>
+        <h2 className="section-title">Our natural products</h2>
         <p className="section-subtitle">
-          Handcrafted with authentic Ayurvedic wisdom and pure ingredients.
+          Crafted with authentic Ayurvedic wisdom and pure ingredients from nature.
         </p>
 
         <div className="products-stack reveal" ref={ref}>

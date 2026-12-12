@@ -4,6 +4,7 @@ import gallery2 from "../assets/images/gallery2.jpeg";
 import gallery3 from "../assets/images/gallery3.jpeg";
 import gallery5 from "../assets/images/gallery5.jpeg";
 import treatmentImg from "../assets/images/threatment3.jpeg";
+import wellness from "../assets/images/atmosphere/massage-wellness.jpg";
 import { useReveal } from "../hooks/useReveal";
 
 const TREATMENTS = [
@@ -76,22 +77,20 @@ export default function Treatments() {
     <>
       <section id="treatments" className="section treatments-section">
         <div className="container">
-          <span className="section-eyebrow">Therapies</span>
-          <h2 className="section-title">Ayurvedic treatments</h2>
+          <span className="section-eyebrow" style={{ textAlign: "center" }}>
+            Therapies
+          </span>
+          <h2 className="section-title">Discover our Ayurveda treatments</h2>
           <p className="section-subtitle">
-            Traditional therapies for holistic healing of body, mind, and spirit.
+            Customisable therapies designed to heal from within and restore balance.
           </p>
 
-          <div className="treatment-list reveal" ref={listRef}>
+          <div className="treatment-mosaic reveal" ref={listRef}>
             {TREATMENTS.map((t, index) => (
-              <article className="treatment-row" key={t.title}>
-                <div className="treatment-row__media">
-                  <img src={t.image} alt={t.title} loading="lazy" />
-                </div>
-                <div className="treatment-row__body">
-                  <span className="treatment-row__index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+              <article className="treatment-tile" key={t.title}>
+                <img src={t.image} alt={t.title} loading="lazy" />
+                <div className="treatment-tile__body">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <h3>{t.title}</h3>
                   <p>{t.desc}</p>
                 </div>
@@ -101,42 +100,27 @@ export default function Treatments() {
         </div>
       </section>
 
-      <section id="appointment" className="section appointment-section">
+      <section
+        id="appointment"
+        className="section appointment-section"
+        style={{ "--appoint-image": `url(${wellness})` }}
+      >
+        <div className="appointment-veil" aria-hidden="true" />
         <div className="container">
           <div className="appointment-panel reveal" ref={formRef}>
             <div className="appointment-panel__copy">
-              <span className="section-eyebrow" style={{ textAlign: "left" }}>
-                Appointments
-              </span>
+              <span className="section-eyebrow">Appointments</span>
               <h2>Begin your healing journey</h2>
               <p>
-                Share a few details and our team will confirm a suitable time
-                for consultation or treatment.
+                Share a few details and our team will confirm a suitable time for
+                consultation or treatment at Ayura Naturals.
               </p>
             </div>
 
             <form className="appointment-form" onSubmit={handleSubmit}>
-              <input
-                className="form-input"
-                type="text"
-                name="name"
-                placeholder="Full name"
-                required
-              />
-              <input
-                className="form-input"
-                type="email"
-                name="email"
-                placeholder="Email address"
-                required
-              />
-              <input
-                className="form-input"
-                type="tel"
-                name="phone"
-                placeholder="Phone number"
-                required
-              />
+              <input className="form-input" type="text" name="name" placeholder="Full name" required />
+              <input className="form-input" type="email" name="email" placeholder="Email address" required />
+              <input className="form-input" type="tel" name="phone" placeholder="Phone number" required />
               <input className="form-input" type="date" name="date" required />
               <textarea
                 className="form-textarea"

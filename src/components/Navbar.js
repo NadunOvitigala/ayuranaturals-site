@@ -21,7 +21,7 @@ export default function Navbar() {
   const activeSection = useScrollSpy(SECTION_IDS);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -36,7 +36,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`navbar ${scrolled ? "is-scrolled" : ""}`}>
+    <nav className={`navbar ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "is-open" : ""}`}>
       <div className="navbar__inner container">
         <a
           href="#home"
@@ -71,7 +71,7 @@ export default function Navbar() {
           ))}
           <a
             href="#appointment"
-            className="btn btn-primary navbar__cta"
+            className="navbar__cta"
             onClick={(e) => handleNav(e, "appointment")}
           >
             Book Now

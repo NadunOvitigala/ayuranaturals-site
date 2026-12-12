@@ -1,5 +1,5 @@
 .contact-section {
-  background: var(--color-surface);
+  background: var(--color-bg-alt);
 }
 
 .contact-layout {
@@ -9,12 +9,8 @@
   align-items: start;
 }
 
-.contact-details {
-  padding: clamp(8px, 2vw, 16px) 0;
-}
-
 .contact-details h3 {
-  font-size: 1.8rem;
+  font-size: 1.9rem;
   margin: 0 0 12px;
 }
 
@@ -35,9 +31,9 @@
 
 .contact-detail span {
   display: block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-accent);
   margin-bottom: 6px;
@@ -46,9 +42,8 @@
 .contact-detail a {
   color: var(--color-primary);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.05rem;
-  transition: color 0.2s ease;
 }
 
 .contact-detail a:hover {
@@ -59,10 +54,11 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--shadow-sm);
 }
 
 .contact-form h3 {

@@ -31,37 +31,31 @@ const VIDEO_ITEMS = [
     src: `${VIDEO_BASE}/arthritis.mp4`,
     poster: treatmentImg,
     title: "Arthritis Treatment",
-    alt: "Ayurvedic arthritis treatment video",
   },
   {
     src: `${VIDEO_BASE}/haril-oil-v2.mp4`,
     poster: hairOil,
     title: "Hair Oil",
-    alt: "Ayura Naturals hair oil video",
   },
   {
     src: `${VIDEO_BASE}/medical-center.mp4`,
     poster: gallery1,
     title: "Medical Center",
-    alt: "Ayura Naturals medical center video",
   },
   {
     src: `${VIDEO_BASE}/migraine.mp4`,
     poster: gallery4,
     title: "Migraine Relief",
-    alt: "Ayurvedic migraine treatment video",
   },
   {
     src: `${VIDEO_BASE}/sciatica.mp4`,
     poster: gallery2,
     title: "Sciatica Care",
-    alt: "Ayurvedic sciatica treatment video",
   },
   {
     src: `${VIDEO_BASE}/soap-video.mp4`,
     poster: soap,
     title: "Natural Soap",
-    alt: "Ayura Naturals natural soap video",
   },
 ];
 
@@ -74,18 +68,18 @@ export default function Gallery() {
     <>
       <section id="gallery" className="section gallery-section">
         <div className="container">
-          <span className="section-eyebrow">Inside Ayura</span>
+          <span className="section-eyebrow" style={{ textAlign: "center" }}>
+            Inside Ayura
+          </span>
           <h2 className="section-title">Our gallery</h2>
           <p className="section-subtitle">
-            A calm space shaped for traditional care and quiet restoration.
+            Step inside our calming Ayurvedic center — where tradition meets tranquility.
           </p>
 
           <div className="gallery-grid reveal" ref={photosRef}>
             {GALLERY_ITEMS.map((item, index) => (
               <button
-                className={`gallery-item ${
-                  index === 0 ? "gallery-item--featured" : ""
-                }`}
+                className={`gallery-item ${index === 0 ? "gallery-item--featured" : ""}`}
                 key={item.alt}
                 onClick={() =>
                   setLightbox({ type: "image", src: item.src, alt: item.alt })
