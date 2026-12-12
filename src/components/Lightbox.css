@@ -34,12 +34,22 @@
   text-align: center;
 }
 
-.lightbox__content img {
+.lightbox__content img,
+.lightbox__video {
   max-width: 100%;
   max-height: 80vh;
   object-fit: contain;
   border-radius: var(--radius-sm);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox__content--video {
+  width: min(960px, 92vw);
+}
+
+.lightbox__video {
+  width: 100%;
+  background: #000;
 }
 
 .lightbox__caption {
