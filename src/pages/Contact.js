@@ -1,9 +1,11 @@
 import { useState } from "react";
 import "./Contact.css";
+import { useReveal } from "../hooks/useReveal";
 
 export default function Contact() {
   const [status, setStatus] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const ref = useReveal();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -45,18 +47,21 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact-section">
       <div className="container">
-        <h2 className="section-title">Contact Us</h2>
+        <span className="section-eyebrow">Visit & Enquire</span>
+        <h2 className="section-title">Contact us</h2>
         <p className="section-subtitle">
           We are here to guide you on your natural healing journey.
         </p>
 
-        <div className="contact-grid">
-          <div className="contact-info card">
-            <h3>Get in Touch</h3>
-            <p className="contact-info__subtitle">Ayurvedic Medical Center</p>
+        <div className="contact-layout reveal" ref={ref}>
+          <div className="contact-details">
+            <h3>Ayurvedic Medical Center</h3>
+            <p className="contact-details__intro">
+              Reach out for consultations, treatments, and product inquiries.
+            </p>
 
-            <div className="contact-info__item">
-              <strong>Location</strong>
+            <div className="contact-detail">
+              <span>Location</span>
               <a
                 href="https://share.google/jhcQZbqwZk98o71jV"
                 target="_blank"
@@ -66,52 +71,66 @@ export default function Contact() {
               </a>
             </div>
 
-            <div className="contact-info__item">
-              <strong>Phone / WhatsApp</strong>
+            <div className="contact-detail">
+              <span>Phone / WhatsApp</span>
               <a href="https://wa.me/94712137626" target="_blank" rel="noreferrer">
                 +94 71 213 7626
               </a>
             </div>
 
-            <div className="contact-info__item">
-              <strong>Email</strong>
+            <div className="contact-detail">
+              <span>Email</span>
               <a href="mailto:nadunovitigala@gmail.com">
                 nadunovitigala@gmail.com
               </a>
             </div>
-
-            <p className="contact-info__note">
-              Available for consultations, treatments, and product inquiries.
-            </p>
           </div>
 
-          <div className="contact-form card">
-            <h3>Send a Message</h3>
-            <form onSubmit={handleSubmit}>
-              <div className="form-group">
-                <input className="form-input" type="text" name="name" placeholder="Your Name" required />
-              </div>
-              <div className="form-group">
-                <input className="form-input" type="email" name="email" placeholder="Your Email" required />
-              </div>
-              <div className="form-group">
-                <input className="form-input" type="tel" name="phone" placeholder="Your Phone Number" required />
-              </div>
-              <div className="form-group">
-                <textarea className="form-textarea" name="message" placeholder="Your Message" rows="5" required />
-              </div>
-              <button className="btn btn-primary" type="submit" disabled={submitting}>
-                {submitting ? "Sending..." : "Send Message"}
-              </button>
-            </form>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <h3>Send a message</h3>
+            <input
+              className="form-input"
+              type="text"
+              name="name"
+              placeholder="Your name"
+              required
+            />
+            <input
+              className="form-input"
+              type="email"
+              name="email"
+              placeholder="Your email"
+              required
+            />
+            <input
+              className="form-input"
+              type="tel"
+              name="phone"
+              placeholder="Your phone number"
+              required
+            />
+            <textarea
+              className="form-textarea"
+              name="message"
+              placeholder="Your message"
+              rows="5"
+              required
+            />
+            <button className="btn btn-primary" type="submit" disabled={submitting}>
+              {submitting ? "Sending..." : "Send Message"}
+            </button>
 
             {status === "success" && (
-              <p className="form-status success">Thank you! Your message has been sent.</p>
+              <p className="form-status success">
+                Thank you! Your message has been sent.
+              </p>
             )}
             {status === "error" && (
-              <p className="form-status error">Failed to send. Please try again or call us directly.</p>
+              <p className="form-status error">
+                Failed to send. Please try again or call us directly.
+              </p>
             )}
-          </div>
+          </form>
         </div>
       </div>
     </section>

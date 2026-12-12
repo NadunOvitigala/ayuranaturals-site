@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Navbar.css";
 import logo from "../assets/images/logo.png";
 import { scrollToSection } from "../utils/scrollTo";
@@ -17,7 +17,15 @@ const SECTION_IDS = NAV_LINKS.map((l) => l.id);
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const activeSection = useScrollSpy(SECTION_IDS);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -28,7 +36,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="navbar">
+    <nav className={`navbar ${scrolled ? "is-scrolled" : ""}`}>
       <div className="navbar__inner container">
         <a
           href="#home"

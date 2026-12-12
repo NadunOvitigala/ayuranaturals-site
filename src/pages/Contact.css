@@ -1,82 +1,82 @@
 .contact-section {
-  background: var(--color-bg);
+  background: var(--color-surface);
 }
 
-.contact-grid {
+.contact-layout {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 32px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(28px, 5vw, 56px);
   align-items: start;
 }
 
-.contact-info,
-.contact-form {
-  padding: clamp(28px, 4vw, 40px);
+.contact-details {
+  padding: clamp(8px, 2vw, 16px) 0;
 }
 
-.contact-info h3,
-.contact-form h3 {
-  font-size: 1.5rem;
-  margin-bottom: 4px;
+.contact-details h3 {
+  font-size: 1.8rem;
+  margin: 0 0 12px;
 }
 
-.contact-info__subtitle {
+.contact-details__intro {
   color: var(--color-text-muted);
-  font-size: 0.92rem;
-  margin-bottom: 28px;
+  margin: 0 0 28px;
+  max-width: 340px;
 }
 
-.contact-info__item {
-  margin-bottom: 20px;
+.contact-detail {
+  padding: 18px 0;
+  border-top: 1px solid var(--color-border);
 }
 
-.contact-info__item strong {
+.contact-detail:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-detail span {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--color-primary);
-  margin-bottom: 4px;
+  color: var(--color-accent);
+  margin-bottom: 6px;
 }
 
-.contact-info__item a {
-  color: var(--color-text);
+.contact-detail a {
+  color: var(--color-primary);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-weight: 500;
+  font-size: 1.05rem;
   transition: color 0.2s ease;
 }
 
-.contact-info__item a:hover {
+.contact-detail a:hover {
   color: var(--color-accent);
 }
 
-.contact-info__note {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--color-border);
-  font-size: 0.88rem;
-  color: var(--color-text-muted);
-  font-style: italic;
-}
-
-.contact-form form {
+.contact-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 20px;
+  gap: 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.contact-form h3 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
 }
 
 .contact-form .btn {
+  margin-top: 6px;
   width: 100%;
-  margin-top: 4px;
 }
 
-.contact-form .form-status {
-  margin-top: 16px;
-}
-
-@media (max-width: 768px) {
-  .contact-grid {
+@media (max-width: 800px) {
+  .contact-layout {
     grid-template-columns: 1fr;
   }
 }

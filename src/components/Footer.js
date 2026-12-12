@@ -23,13 +23,11 @@ export default function Footer() {
         <div className="footer__brand">
           <img src={logo} alt="Ayura Naturals" />
           <h3>Ayura Naturals</h3>
-          <p>
-            Authentic Ayurvedic Medical Center &amp; Natural Products
-          </p>
+          <p>Authentic Ayurvedic Medical Center &amp; Natural Products</p>
         </div>
 
         <div className="footer__links">
-          <h4>Quick Links</h4>
+          <h4>Explore</h4>
           {QUICK_LINKS.map(({ id, label }) => (
             <a key={id} href={`#${id}`} onClick={(e) => handleLink(e, id)}>
               {label}
@@ -39,28 +37,19 @@ export default function Footer() {
 
         <div className="footer__contact">
           <h4>Contact</h4>
-          <p>
-            <strong>Location</strong><br />
-            <a
-              href="https://share.google/jhcQZbqwZk98o71jV"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View on Google Maps
-            </a>
-          </p>
-          <p>
-            <strong>Phone / WhatsApp</strong><br />
-            <a href="https://wa.me/94712137626" target="_blank" rel="noreferrer">
-              +94 71 213 7626
-            </a>
-          </p>
-          <p>
-            <strong>Email</strong><br />
-            <a href="mailto:nadunovitigala@gmail.com">
-              nadunovitigala@gmail.com
-            </a>
-          </p>
+          <a
+            href="https://share.google/jhcQZbqwZk98o71jV"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Google Maps
+          </a>
+          <a href="https://wa.me/94712137626" target="_blank" rel="noreferrer">
+            +94 71 213 7626
+          </a>
+          <a href="mailto:nadunovitigala@gmail.com">
+            nadunovitigala@gmail.com
+          </a>
         </div>
       </div>
 
