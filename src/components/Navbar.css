@@ -71,12 +71,12 @@
 
 .navbar__cta {
   text-decoration: none;
-  color: var(--color-accent);
+  color: #b7d7b0;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  border-bottom: 1.5px solid var(--color-accent);
+  border-bottom: 1.5px solid #b7d7b0;
   padding-bottom: 2px;
 }
 

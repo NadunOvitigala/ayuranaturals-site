@@ -10,53 +10,30 @@ import gallery4 from "../assets/images/gallery4.jpeg";
 import gallery5 from "../assets/images/gallery5.jpeg";
 import gallery6 from "../assets/images/gallery6.jpeg";
 import gallery7 from "../assets/images/gallery7.jpeg";
-import hairOil from "../assets/images/hair-oil.png";
+import hairOil from "../assets/images/hair-oil.jpg";
 import soap from "../assets/images/soap.jpg";
-import treatmentImg from "../assets/images/threatment3.jpeg";
 
 const VIDEO_BASE = "https://dc7vbvkz9xywh.cloudfront.net/videos";
 
 const GALLERY_ITEMS = [
-  { src: gallery1, alt: "Ayurvedic treatment room with massage table" },
-  { src: gallery2, alt: "Ayura Naturals clinic interior" },
-  { src: gallery3, alt: "Healing space with natural decor" },
-  { src: gallery4, alt: "Ayurvedic wellness setup with Buddha statue" },
-  { src: gallery5, alt: "Treatment room with green linens" },
-  { src: gallery6, alt: "Serene meditation and therapy corner" },
-  { src: gallery7, alt: "Ayura Naturals exterior at night" },
+  { src: gallery5, alt: "Ayura Naturals treatment room" },
+  { src: gallery1, alt: "Treatment beds prepared for therapy" },
+  { src: gallery2, alt: "Herbal preparation table" },
+  { src: gallery7, alt: "Rolled towels and flowers in the treatment room" },
+  { src: gallery4, alt: "Traditional oil lamp and flowers" },
+  { src: gallery3, alt: "Buddha statue with an oil lamp" },
+  { src: gallery6, alt: "Ayura Naturals clinic sign at night" },
+  { src: hairOil, alt: "Keshvardhini herbal hair growth oil" },
+  { src: soap, alt: "Natural herbal soap" },
 ];
 
 const VIDEO_ITEMS = [
-  {
-    src: `${VIDEO_BASE}/arthritis.mp4`,
-    poster: treatmentImg,
-    title: "Arthritis Treatment",
-  },
-  {
-    src: `${VIDEO_BASE}/haril-oil-v2.mp4`,
-    poster: hairOil,
-    title: "Hair Oil",
-  },
-  {
-    src: `${VIDEO_BASE}/medical-center.mp4`,
-    poster: gallery1,
-    title: "Medical Center",
-  },
-  {
-    src: `${VIDEO_BASE}/migraine.mp4`,
-    poster: gallery4,
-    title: "Migraine Relief",
-  },
-  {
-    src: `${VIDEO_BASE}/sciatica.mp4`,
-    poster: gallery2,
-    title: "Sciatica Care",
-  },
-  {
-    src: `${VIDEO_BASE}/soap-video.mp4`,
-    poster: soap,
-    title: "Natural Soap",
-  },
+  { src: `${VIDEO_BASE}/medical-center.mp4`, title: "Medical Center" },
+  { src: `${VIDEO_BASE}/arthritis.mp4`, title: "Arthritis Treatment" },
+  { src: `${VIDEO_BASE}/sciatica.mp4`, title: "Sciatica Care" },
+  { src: `${VIDEO_BASE}/migraine.mp4`, title: "Migraine Relief" },
+  { src: `${VIDEO_BASE}/haril-oil-v2.mp4`, title: "Hair Oil" },
+  { src: `${VIDEO_BASE}/soap-video.mp4`, title: "Natural Soap" },
 ];
 
 export default function Gallery() {
@@ -76,30 +53,35 @@ export default function Gallery() {
             Step inside our calming Ayurvedic center — where tradition meets tranquility.
           </p>
 
-          <div className="gallery-grid reveal" ref={photosRef}>
-            {GALLERY_ITEMS.map((item, index) => (
-              <button
-                className={`gallery-item ${index === 0 ? "gallery-item--featured" : ""}`}
-                key={item.alt}
-                onClick={() =>
-                  setLightbox({ type: "image", src: item.src, alt: item.alt })
-                }
-                aria-label={`View ${item.alt}`}
-              >
-                <img src={item.src} alt={item.alt} loading="lazy" />
-                <span className="gallery-item__hint">View</span>
-              </button>
-            ))}
+          <div className="gallery-block reveal" ref={photosRef}>
+            <h3 className="gallery-block__title">Photos</h3>
+            <div className="gallery-grid">
+              {GALLERY_ITEMS.map((item) => (
+                <button
+                  type="button"
+                  className="gallery-item"
+                  key={item.alt}
+                  onClick={() =>
+                    setLightbox({ type: "image", src: item.src, alt: item.alt })
+                  }
+                  aria-label={`View ${item.alt}`}
+                >
+                  <img src={item.src} alt={item.alt} loading="lazy" />
+                  <span className="gallery-item__hint">View</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="video-gallery reveal" ref={videosRef}>
-            <h3 className="video-gallery__title">Video gallery</h3>
+            <h3 className="video-gallery__title">Videos</h3>
             <p className="video-gallery__subtitle">
-              Watch our treatments, products, and medical center in action.
+              Watch our treatments, products, and medical center.
             </p>
             <div className="video-grid">
               {VIDEO_ITEMS.map((item) => (
                 <button
+                  type="button"
                   className="video-card"
                   key={item.src}
                   onClick={() =>
@@ -111,20 +93,20 @@ export default function Gallery() {
                   }
                   aria-label={`Play ${item.title}`}
                 >
-                  <img
-                    className="video-card__poster"
-                    src={item.poster}
-                    alt=""
-                    loading="lazy"
-                  />
-                  <div className="video-card__overlay">
+                  <span className="video-card__frame">
+                    <video
+                      muted
+                      playsInline
+                      preload="metadata"
+                      src={`${item.src}#t=1`}
+                    />
                     <span className="video-card__play" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </span>
-                    <span className="video-card__label">{item.title}</span>
-                  </div>
+                  </span>
+                  <span className="video-card__label">{item.title}</span>
                 </button>
               ))}
             </div>

@@ -1,0 +1,225 @@
+.ayura-chat {
+  position: fixed;
+  right: 24px;
+  bottom: 98px;
+  z-index: 2100;
+}
+
+.ayura-chat__launcher {
+  width: 58px;
+  height: 58px;
+  border: none;
+  border-radius: 50%;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  background: #2f6b45;
+  box-shadow: 0 10px 28px rgba(47, 107, 69, 0.32);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.ayura-chat__launcher svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.ayura-chat__launcher:hover {
+  background: #3d8256;
+  transform: scale(1.06);
+}
+
+.ayura-chat__panel {
+  position: absolute;
+  right: 0;
+  bottom: 72px;
+  width: min(380px, calc(100vw - 32px));
+  height: min(560px, calc(100vh - 140px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+}
+
+.ayura-chat__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  background: var(--color-primary);
+  color: var(--color-on-dark);
+}
+
+.ayura-chat__header h2 {
+  margin: 0;
+  color: var(--color-on-dark);
+  font-size: 1.55rem;
+}
+
+.ayura-chat__eyebrow {
+  margin: 0 0 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.ayura-chat__close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  flex: none;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ayura-chat__close span {
+  position: absolute;
+  left: 10px;
+  top: 17px;
+  width: 16px;
+  height: 1.5px;
+  background: #fff;
+}
+
+.ayura-chat__close span:first-child {
+  transform: rotate(45deg);
+}
+
+.ayura-chat__close span:last-child {
+  transform: rotate(-45deg);
+}
+
+.ayura-chat__thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background:
+    linear-gradient(180deg, rgba(220, 232, 223, 0.45), rgba(246, 243, 236, 0.2)),
+    var(--color-bg);
+}
+
+.ayura-chat__bubble {
+  margin: 0;
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 0.94rem;
+}
+
+.ayura-chat__bubble.is-assistant {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--color-border);
+}
+
+.ayura-chat__bubble.is-user {
+  align-self: flex-end;
+  background: var(--color-primary);
+  color: var(--color-on-dark);
+}
+
+.ayura-chat__bubble.is-pending {
+  color: var(--color-text-muted);
+}
+
+.ayura-chat__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 14px 10px;
+  background: var(--color-bg);
+}
+
+.ayura-chat__suggestions button {
+  border: 1px solid rgba(26, 47, 36, 0.14);
+  background: #fff;
+  color: var(--color-primary);
+  border-radius: 999px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.ayura-chat__suggestions button:hover {
+  border-color: var(--color-accent);
+}
+
+.ayura-chat__form {
+  display: flex;
+  gap: 8px;
+  padding: 0 14px 8px;
+  background: var(--color-bg);
+}
+
+.ayura-chat__form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 12px 14px;
+  background: #fff;
+  color: var(--color-text);
+}
+
+.ayura-chat__form input:focus {
+  outline: 2px solid rgba(196, 163, 90, 0.55);
+  border-color: transparent;
+}
+
+.ayura-chat__form button {
+  border: none;
+  border-radius: 999px;
+  padding: 0 16px;
+  background: #2f6b45;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.ayura-chat__form button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ayura-chat__note {
+  margin: 0;
+  padding: 0 16px 12px;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .ayura-chat {
+    right: 16px;
+    bottom: 92px;
+  }
+}

@@ -44,11 +44,15 @@
 }
 
 .lightbox__content--video {
-  width: min(960px, 92vw);
+  width: auto;
+  max-width: min(420px, 92vw);
 }
 
 .lightbox__video {
-  width: 100%;
+  width: min(420px, 92vw);
+  height: auto;
+  max-height: 80vh;
+  aspect-ratio: 9 / 16;
   background: #000;
 }
 

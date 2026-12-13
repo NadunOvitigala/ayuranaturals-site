@@ -131,14 +131,14 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--color-accent);
-  color: var(--color-primary-deep);
-  box-shadow: 0 12px 30px rgba(196, 163, 90, 0.28);
+  background: #2f6b45;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(47, 107, 69, 0.28);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: #d4b56a;
+  background: #3d8256;
 }
 
 .btn-dark {

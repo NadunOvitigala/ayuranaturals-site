@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
+import AyuraChat from "./components/AyuraChat";
+import FallingLeaves from "./components/FallingLeaves";
 import { scrollToSection } from "./utils/scrollTo";
 
 import Home from "./pages/Home";
@@ -21,6 +23,7 @@ function App() {
 
   return (
     <>
+      <FallingLeaves />
       <Navbar />
 
       <main className="app-main">
@@ -33,6 +36,7 @@ function App() {
       </main>
 
       <Footer />
+      <AyuraChat />
       <WhatsAppButton />
     </>
   );

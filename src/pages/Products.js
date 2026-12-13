@@ -1,5 +1,5 @@
 import "./Products.css";
-import hairOil from "../assets/images/hair-oil.png";
+import hairOil from "../assets/images/hair-oil.jpg";
 import soap from "../assets/images/soap.jpg";
 import temple from "../assets/images/atmosphere/srilanka-temple.jpg";
 import { useReveal } from "../hooks/useReveal";

@@ -4,7 +4,7 @@ import heroBg from "../assets/images/Home.jpeg";
 import gallery1 from "../assets/images/gallery1.jpeg";
 import gallery4 from "../assets/images/gallery4.jpeg";
 import gallery7 from "../assets/images/gallery7.jpeg";
-import hairOil from "../assets/images/hair-oil.png";
+import hairOil from "../assets/images/hair-oil.jpg";
 import coast from "../assets/images/atmosphere/srilanka-coast.jpg";
 import Lightbox from "../components/Lightbox";
 import { scrollToSection } from "../utils/scrollTo";
@@ -55,20 +55,21 @@ const CONDITIONS = [
 const TESTIMONIALS = [
   {
     quote:
-      "Excellent treatments and a very calming environment. Highly recommended.",
-    author: "Saman P.",
-    place: "Sri Lanka",
+      "Highly recommended Ayurvedic treatment center! I had a really good experience here. The staff are very friendly, supportive, and well trained. They explain everything clearly and make sure you feel comfortable throughout the treatment. The place is clean, calm, and well maintained, which creates a relaxing healing environment. I felt better step by step after the treatment and I’m truly satisfied with the service. Thank you for the great care — definitely recommended!",
+    author: "Pumuditha Perera",
+    place: "Google review",
   },
   {
     quote:
-      "My back pain reduced significantly after Kati Basti therapy.",
-    author: "Nadeesha K.",
-    place: "Sri Lanka",
+      "I had a wonderful experience at this Ayurvedic Medical Center. From the moment I walked in, the atmosphere felt calm, clean, and welcoming. The doctor is highly knowledgeable and takes the time to understand your concerns thoroughly before recommending treatment.",
+    author: "Eshanka Jayasundara",
+    place: "Google review",
   },
   {
-    quote: "Very professional and authentic Ayurvedic care.",
-    author: "Tharindu R.",
-    place: "Sri Lanka",
+    quote:
+      "Best treatments I ever had. The doctor was so professional and knowledgeable. She cured my back pain that I had been suffering for 3 years. This is the best place if you are searching for a modern, professional quality treatment. Thank you so much, Ayura Naturals.",
+    author: "Mithun Ovitigala",
+    place: "Google review",
   },
 ];
 
@@ -91,7 +92,8 @@ export default function Home() {
         <div className="hero__content container">
           <p className="hero__kicker fade-up">Ayura Naturals · Sri Lanka</p>
           <h1 className="fade-up-delay">
-            Experience authentic Ayurveda at a trusted medical center
+            <span>Experience authentic Ayurveda</span>
+            <span>at a trusted medical center</span>
           </h1>
           <p className="hero__lead fade-up-delay">
             Personalized healing through traditional therapies, herbal medicines,
@@ -138,11 +140,6 @@ export default function Home() {
           </div>
           <div className="welcome-grid__media">
             <img src={gallery1} alt="Ayura Naturals treatment room" />
-            <img
-              className="welcome-grid__secondary"
-              src={coast}
-              alt="Sri Lanka coastal landscape"
-            />
           </div>
         </div>
       </section>
@@ -215,12 +212,15 @@ export default function Home() {
           </span>
           <h2 className="section-title">Here&apos;s what our clients say</h2>
           <p className="section-subtitle">
-            Real experiences from people who found relief with Ayura Naturals.
+            Rated 5.0 from 6 Google reviews.
           </p>
           <div className="testimonials-grid">
             {TESTIMONIALS.map((t) => (
               <blockquote className="testimonial" key={t.author}>
                 <p>&ldquo;{t.quote}&rdquo;</p>
+                {t.translation && (
+                  <p className="testimonial__translation">{t.translation}</p>
+                )}
                 <footer>
                   <strong>{t.author}</strong>
                   <span>{t.place}</span>
